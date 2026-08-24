@@ -162,7 +162,7 @@ async function runChromeAudit() {
     await holdBtn.first().click();
     await page.waitForTimeout(2000);
     
-    const countdownText = await page.locator('.countdown-urgent, .bg-amber-500\\/10').textContent().catch(() => '');
+    const countdownText = (await page.locator('.countdown-urgent, .bg-amber-500\\/10').textContent().catch(() => '')) ?? '';
     logResult('SeatHold', 'Hold Acquisition & Timer', countdownText.includes('Seats reserved for'), `Hold timer active: "${countdownText.trim()}"`);
 
     // ────────────────────────────────────────────────────────────────
